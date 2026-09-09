@@ -8,6 +8,9 @@ using System.Threading.Tasks;
 
 namespace Entities.DTOs
 {
+    /// <summary>
+    /// Represents the response model containing car information.
+    /// </summary>
     public class CarResponse
     {
         public Guid id { get; set; }
@@ -30,9 +33,20 @@ namespace Entities.DTOs
         }
     }
 
+    /// <summary>
+    /// Provides extension methods for converting car entities into response models.
+    /// </summary>
     public static class CarExtension
     {
-
+        /// <summary>
+        /// Converts a <see cref="Car"/> entity into a <see cref="CarResponse"/> object.
+        /// </summary>
+        /// <param name="car">
+        /// The car entity to convert.
+        /// </param>
+        /// <returns>
+        /// A <see cref="CarResponse"/> containing the data of the specified car.
+        /// </returns>
         public static CarResponse ToCarResponse(this Car car)
         {
             return new CarResponse

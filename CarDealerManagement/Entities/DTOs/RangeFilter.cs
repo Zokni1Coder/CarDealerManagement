@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace Entities.DTOs
 {
+    /// <summary>
+    /// Represents the minimum and maximum values used to filter a numeric range.
+    /// </summary>
     public class RangeFilter
     {
         public int From { get; set; } = 0;

@@ -19,6 +19,12 @@ namespace Entities.DTOs
         public string? manufacturer { get; set; }
         public decimal price { get; set; }
 
+        /// <summary>
+        /// Converts the request data into a <see cref="Car"/> entity.
+        /// </summary>
+        /// <returns>
+        /// A new <see cref="Car"/> entity containing the data from this request.
+        /// </returns>
         public Car ToCar()
         {
             return new Car

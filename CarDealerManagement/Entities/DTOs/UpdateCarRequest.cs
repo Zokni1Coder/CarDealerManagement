@@ -8,6 +8,9 @@ using System.Threading.Tasks;
 
 namespace Entities.DTOs
 {
+    /// <summary>
+    /// Represents the data required to update an existing car.
+    /// </summary>
     public class UpdateCarRequest
     {
         public Guid id { get; set; }
@@ -20,6 +23,12 @@ namespace Entities.DTOs
         public string? model { get; set; }
         public string? manufacturer { get; set; }
 
+        /// <summary>
+        /// Converts the request data into a <see cref="Car"/> entity.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="Car"/> entity containing the updated car data.
+        /// </returns>
         public Car ToCar()
         {
             return new Car()

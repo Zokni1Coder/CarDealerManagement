@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace Entities.DTOs
 {
+    /// <summary>
+    /// Represents the data required to update an existing customer.
+    /// </summary>
     public class UpdateCustomerRequest
     {
         public Guid id { get; set; }
@@ -17,6 +20,12 @@ namespace Entities.DTOs
         public string? phoneNumber { get; set; }
         public string? email { get; set; }
 
+        /// <summary>
+        /// Converts the request data into a <see cref="Customer"/> entity.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="Customer"/> entity containing the updated customer data.
+        /// </returns>
         public Customer ToCustomer()
         {
             return new Customer()

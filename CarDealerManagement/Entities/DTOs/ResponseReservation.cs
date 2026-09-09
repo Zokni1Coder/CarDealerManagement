@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace Entities.DTOs
 {
+    /// <summary>
+    /// Represents the reservation data returned by the application.
+    /// </summary>
     public class ResponseReservation
     {
         public Guid ReservationId { get; set; }
@@ -17,8 +20,22 @@ namespace Entities.DTOs
         public ReservationStatus Status { get; set; }        
     }
 
+    /// <summary>
+    /// Provides extension methods for converting reservation entities into response models.
+    /// </summary>
     public static class ReservationExtension
     {
+        /// <summary>
+        /// Converts a <see cref="Reservation"/> entity into a
+        /// <see cref="ResponseReservation"/> object.
+        /// </summary>
+        /// <param name="reservation">
+        /// The reservation entity to convert.
+        /// </param>
+        /// <returns>
+        /// A <see cref="ResponseReservation"/> containing the data
+        /// of the specified reservation.
+        /// </returns>
         public static ResponseReservation ToResponseReservation(this Reservation reservation)
         {
            ResponseReservation response = new ResponseReservation();

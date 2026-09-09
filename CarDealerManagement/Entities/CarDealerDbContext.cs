@@ -10,21 +10,46 @@ using System.Threading.Tasks;
 
 namespace Entities
 {
+    /// <summary>
+    /// Represents the Entity Framework Core database context for the car dealership system.
+    /// </summary>
     public class CarDealerDbContext : DbContext
     {
-        public CarDealerDbContext(DbContextOptions<CarDealerDbContext> options) : base(options)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CarDealerDbContext"/> class.
+        /// </summary>
+        /// <param name="options">
+        /// The options used to configure the database context.
+        /// </param>
+        public CarDealerDbContext(DbContextOptions<CarDealerDbContext> options)
+            : base(options)
         {
-
         }
+
         public DbSet<Car> Cars { get; set; }
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Reservation> Reservations { get; set; }
 
+        /// <summary>
+        /// Retrieves all cars from the database and converts them into response models.
+        /// </summary>
+        /// <returns>
+        /// A task that represents the asynchronous operation. The task result
+        /// contains a list of all cars.
+        /// </returns>
         public async Task<List<CarResponse>?> GetAllCars()
         {
-            return await this.Cars.Select(car => car.ToCarResponse()).ToListAsync();
+            return await this.Cars
+                .Select(car => car.ToCarResponse())
+                .ToListAsync();
         }
 
+        /// <summary>
+        /// Configures the database model, including seed data and entity relationships.
+        /// </summary>
+        /// <param name="modelBuilder">
+        /// The builder used to configure the entity model.
+        /// </param>
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
